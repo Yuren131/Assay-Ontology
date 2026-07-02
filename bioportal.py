@@ -279,6 +279,7 @@ def match_ontology_for_template(template_name: str, max_results: int = 5):
 
         matches.append({
             "ontologyId": item.get("id"),
+            "ontologyUrl": item.get("links", {}).get("ui", ""),
             "prefLabel": item.get("prefLabel"),
             "definition": item.get("definition", [None])[0] if item.get("definition") else None,
             "synonyms": item.get("synonym", [])[:3],

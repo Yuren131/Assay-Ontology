@@ -412,9 +412,10 @@
                     html += `<div style="color:#666;font-size:0.9rem;margin-bottom:10px;">标准名称: <strong>${standardName}</strong></div>`;
                     for (const m of matches) {
                         const isHighScore = m.score >= 2;
+                        const link = m.ontologyUrl || '#';
                         html += `
                             <div class="match-item ${isHighScore ? 'high-score' : ''}">
-                                <div class="match-label">${m.prefLabel}</div>
+                                <div class="match-label"><a href="${link}" target="_blank" rel="noopener">${m.prefLabel}</a></div>
                                 <div class="match-ontology">${m.ontologyAcronym} - ${m.ontologyName || 'Unknown'}</div>
                                 ${m.definition ? `<div class="match-def">${m.definition.substring(0, 150)}${m.definition.length > 150 ? '...' : ''}</div>` : ''}
                                 ${m.synonyms && m.synonyms.length > 0 ? `<div style="font-size:0.85rem;color:#888;margin-top:4px;">同义词: ${m.synonyms.join(', ')}</div>` : ''}
