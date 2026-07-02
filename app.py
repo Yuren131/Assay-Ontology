@@ -1,7 +1,11 @@
 from flask import Flask, render_template, request, jsonify
+import os
 import bioportal
 
 app = Flask(__name__)
+
+# Cookie文件路径
+COOKIE_FILE = os.path.join(os.path.dirname(__file__), "cookies.txt")
 
 
 @app.route("/")
@@ -10,6 +14,17 @@ def index():
 
 
 # ============== Lancen平台 API ==============
+
+@app.route("/api/lancen/status")
+def lancen_status():
+    """检查Cookie配置状态"""
+    cookie_file_exists = os.path.exists(COOKIE_FILE)
+    has_cookie = bool(bioportal.LANCEN_COOKIE)
+    return jsonify({
+        "cookieFileExists": cookie_file_exists,
+        "hasCookie": has_cookie
+    })
+
 
 @app.route("/api/lancen/config", methods=["POST"])
 def configure_lancen():
@@ -21,6 +36,15 @@ def configure_lancen():
 
     bioportal.set_lancen_cookie(cookie)
     return jsonify({"success": True, "message": "Cookie配置成功"})
+
+
+@app.route("/api/lancen/load-cookie-file", methods=["POST"])
+def load_cookie_file():
+    """从cookies.txt文件加载Cookie"""
+    success = bioportal.load_cookie_from_file()
+    if success:
+        return jsonify({"success": True, "message": "Cookie文件加载成功"})
+    return jsonify({"success": False, "error": "cookies.txt文件不存在或格式错误"}), 400
 
 
 @app.route("/api/lancen/templates")

@@ -13,7 +13,11 @@ HEADERS = {
 
 # Lancen平台配置
 LANCEN_BASE_URL = "https://aip.lanceninfo.com"
-# 从浏览器登录后获取的cookie（需要用户配置）
+
+# Cookie文件路径
+COOKIE_FILE_PATH = os.path.join(os.path.dirname(__file__), "cookies.txt")
+
+# Lancen平台认证Cookie（从文件或手动设置）
 LANCEN_COOKIE = ""
 
 # 翻译表文件路径
@@ -37,11 +41,13 @@ def load_translation_table():
             reader = csv.reader(f)
             count = 0
             for row in reader:
-                if len(row) >= 2:
+                # 格式: Original_Name,Standard_Name,Common_Name
+                # 使用第三列Common_Name（行业常用名称）进行搜索
+                if len(row) >= 3:
                     original = row[0].strip()
-                    standard = row[1].strip()
-                    if original and standard and not original.startswith('#'):
-                        TRANSLATION_MAP[original] = standard
+                    common = row[2].strip()
+                    if original and common and not original.startswith('#'):
+                        TRANSLATION_MAP[original] = common
                         count += 1
         print(f"Loaded {count} translation pairs from CSV")
         return True
@@ -93,9 +99,44 @@ def translate_to_english(template_name: str) -> str:
 
 
 def set_lancen_cookie(cookie: str):
-    """设置Lancen平台的认证cookie"""
+    """设置Lancen平台的认证cookie（手动设置）"""
     global LANCEN_COOKIE
     LANCEN_COOKIE = cookie
+
+
+def load_cookie_from_file():
+    """从cookies.txt文件加载Cookie"""
+    global LANCEN_COOKIE
+
+    if not os.path.exists(COOKIE_FILE_PATH):
+        return False
+
+    try:
+        with open(COOKIE_FILE_PATH, 'r', encoding='utf-8') as f:
+            lines = f.readlines()
+
+        cookie_parts = []
+        for line in lines:
+            line = line.strip()
+            # 跳过注释和空行
+            if not line or line.startswith('#'):
+                continue
+            # 格式: name=value
+            if '=' in line:
+                cookie_parts.append(line.strip())
+
+        if cookie_parts:
+            LANCEN_COOKIE = '; '.join(cookie_parts)
+            print(f"Loaded {len(cookie_parts)} cookie items from file")
+            return True
+        return False
+    except Exception as e:
+        print(f"Error loading cookie file: {e}")
+        return False
+
+
+# 启动时尝试从文件加载Cookie
+load_cookie_from_file()
 
 
 def get_assay_templates():
@@ -279,7 +320,6 @@ def match_ontology_for_template(template_name: str, max_results: int = 5):
 
         matches.append({
             "ontologyId": item.get("id"),
-            "ontologyUrl": item.get("links", {}).get("ui", ""),
             "prefLabel": item.get("prefLabel"),
             "definition": item.get("definition", [None])[0] if item.get("definition") else None,
             "synonyms": item.get("synonym", [])[:3],
