@@ -1,0 +1,30 @@
+# Assay Name Standardization Table
+# Format: Original_Name,Standard_Name,Common_Name
+# Used to normalize mixed Chinese-English assay template names to standard English
+
+Thermodynamic Solubility Assay,Thermodynamic Solubility,Thermodynamic Solubility
+Kinetic Solubility Assay (Nephelometry),Kinetic Solubility,Kinetic Solubility
+LogD / LogP 测定 (脂水分配系数),LogD Determination / LogP Determination,LogD / LogP
+血浆蛋白结合 (PPB / RED Assay),Plasma Protein Binding,PPB
+MDR1-MDCK BBB渗透性 (血脑屏障模型),MDR1-MDCK Permeability,MDR1-MDCK
+Caco-2 渗透性 (肠道屏障模型),Caco-2 Permeability,Caco-2
+PAMPA (平行人工膜渗透性),PAMPA Permeability,PAMPA
+DILI综合评估 (线粒体/ROS/BSEP),Drug-Induced Liver Injury Assessment,DILI Assessment
+光毒性 (3T3 NRU Phototox Assay),3T3 NRU Phototoxicity Assay,3T3 NRU Phototox
+体外微核试验 (In Vitro MN Assay),In Vitro Micronucleus Assay,Micronucleus Assay
+遗传毒性 Ames测试 (细菌回复突变试验),Ames Test,Ames Test
+肝细胞毒性 (HepG2 / PHH Cytotoxicity),Hepatocyte Cytotoxicity,Cytotoxicity
+hERG心脏毒性 (Patch Clamp / 自动化电生理),hERG Inhibition,hERG
+肾脏/胆汁转运体 (OAT/OCT/MATE/OATP/BSEP),Transporter Interaction,Transporter Assay
+体内PK (In vivo Pharmacokinetics),In Vivo Pharmacokinetics,In Vivo PK
+活性代谢物捕获 (Reactive Metabolite Trapping),Reactive Metabolite Trapping,Reactive Metabolite Trapping
+代谢物鉴定 (MetID / Metabolic Soft-Spot),Metabolite Identification,MetID
+CYP 表型鉴定 (Reaction Phenotyping),CYP Reaction Phenotyping,Reaction Phenotyping
+CYP 诱导 (mRNA / 酶活性),CYP Induction,CYP Induction
+CYP TDI (时间依赖性抑制 / IC50 Shift),CYP Time-Dependent Inhibition,CYP TDI
+CYP 抑制 (IC50 / Ki),CYP Inhibition,CYP Inhibition
+肝细胞代谢稳定性 (Suspended Hepatocytes),Hepatocyte Metabolic Stability,Hepatocyte Stability
+微粒体代谢稳定性 (HLM / RLM / MLM),Microsomal Metabolic Stability,Microsomal Stability
+全血/血浆比 (Blood-to-Plasma Ratio),Blood-to-Plasma Ratio,B/P Ratio
+Cyto Template,Cytotoxicity Template,Cyto Template
+PPB模版,Plasma Protein Binding Template,PPB Template

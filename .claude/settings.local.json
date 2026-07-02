@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:aip.lanceninfo.com)",
+      "WebFetch(domain:minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com)",
+      "Bash(curl -s \"https://data.bioontology.org/search?q=ELISA&pagesize=5&include=prefLabel,synonym,definition,ontology\" -H \"Authorization: apikey token=5aec86a0-a51b-4df2-b2f2-cde6314e2f54\" -H \"Accept: application/json\")",
+      "Bash(curl -v \"https://data.bioontology.org/search?q=ELISA&pagesize=5\" -H \"Authorization: apikey token=5aec86a0-a51b-4df2-b2f2-cde6314e2f54\" -H \"Accept: application/json\")",
+      "Bash(curl -s \"https://data.bioontology.org/search?q=Cyto+Template&pagesize=10&include=prefLabel,synonym,definition,ontology\" -H \"Authorization: apikey token=5aec86a0-a51b-4df2-b2f2-cde6314e2f54\" -H \"Accept: application/json\")",
+      "Bash(curl -s \"https://data.bioontology.org/search?q=Cyto+Template&pagesize=5&include=prefLabel,synonym,definition\" -H \"Authorization: apikey token=5aec86a0-a51b-4df2-b2f2-cde6314e2f54\" -H \"Accept: application/json\")",
+      "Bash(python -c ' *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Add assay ontology matching app with Lancen platform integration *)",
+      "Bash(git config *)"
+    ]
+  }
+}
